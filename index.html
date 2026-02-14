@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Para Ti 💘</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    background:black;
+    overflow:hidden;
+    color:white;
+}
+
+/* SOLUCIÓN REAL PARA CELULAR */
+:root{
+    --vh:100vh;
+}
+
+#inicio,
+#contenido,
+#cartaFinal{
+    width:100%;
+    height:calc(var(--vh));
+}
+
+/* ----------- PANTALLA 1 ----------- */
+
+#inicio{
+    position:fixed;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    transition:1s;
+    text-align:center;
+    background:linear-gradient(to top,#0b132b,#3a506b,#fca17d);
+}
+
+#inicio h1{
+    font-size:2rem;
+    margin-bottom:20px;
+    text-shadow:0 0 20px red;
+}
+
+.codigo-inputs{
+    display:flex;
+    gap:10px;
+}
+
+.digito{
+    width:50px;
+    height:60px;
+    font-size:28px;
+    text-align:center;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.3);
+    background:rgba(0,0,0,0.4);
+    color:white;
+}
+
+#mensajeError{
+    margin-top:10px;
+    color:red;
+    height:20px;
+}
+
+/* ----------- PANTALLA 2 ----------- */
+
+#contenido{
+    position:fixed;
+    display:none;
+    overflow:hidden;
+    background:linear-gradient(to top,#05070f,#1c2541,#5bc0be);
+    opacity:1;
+    transition:3s ease;
+}
+
+.palabra{
+    position:absolute;
+    font-weight:bold;
+    text-shadow:0 0 15px white;
+    animation:caer linear infinite;
+}
+
+.foto{
+    position:absolute;
+    width:80px;
+    height:120px;
+    object-fit:cover;
+    border-radius:15px;
+    animation:flotar linear infinite;
+    box-shadow:0 0 20px white;
+}
+
+.video{
+    position:absolute;
+    width:140px;
+    border-radius:15px;
+    animation:flotar linear infinite;
+    box-shadow:0 0 25px red;
+}
+
+/* ❤️ CORAZONES FLOTANTES */
+.corazon{
+    position:absolute;
+    color:red;
+    font-size:20px;
+    animation:caer linear infinite;
+    text-shadow:0 0 10px red;
+}
+
+/* ----------- CARTA ----------- */
+
+#cartaFinal{
+    position:fixed;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transition:3s ease;
+    background:linear-gradient(to top,#05070f,#1c2541,#3a506b);
+}
+
+.carta{
+    width:90%;
+    padding:30px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    text-align:center;
+    transform:scale(0.8);
+    transition:2s ease;
+}
+
+#textoCarta{
+    font-size:1.2rem;
+}
+
+@keyframes caer{
+    from{transform:translateY(-100px);opacity:1;}
+    to{transform:translateY(100vh);opacity:0;}
+}
+
+@keyframes flotar{
+    from{transform:translateY(100vh);opacity:0;}
+    to{transform:translateY(-200px);opacity:1;}
+}
+</style>
+</head>
+<body>
+
+<div id="inicio">
+    <h1>Ingresa el código 💘</h1>
+    <div class="codigo-inputs">
+        <input type="tel" maxlength="1" class="digito">
+        <input type="tel" maxlength="1" class="digito">
+        <input type="tel" maxlength="1" class="digito">
+        <input type="tel" maxlength="1" class="digito">
+    </div>
+    <p id="mensajeError"></p>
+</div>
+
+<div id="contenido"></div>
+
+<div id="cartaFinal">
+    <div class="carta">
+        <p id="textoCarta"></p>
+    </div>
+</div>
+
+<script>
+
+/* ARREGLA EL BUG REAL DE 100vh EN CELULARES */
+function setRealVH(){
+    let vh = window.innerHeight + "px";
+    document.documentElement.style.setProperty('--vh', vh);
+}
+setRealVH();
+window.addEventListener('resize', setRealVH);
+
+const inicio = document.getElementById("inicio");
+const contenido = document.getElementById("contenido");
+const cartaFinal = document.getElementById("cartaFinal");
+const digitos = document.querySelectorAll(".digito");
+const mensajeError = document.getElementById("mensajeError");
+
+const codigoCorrecto = "1305";
+let animacionIniciada = false;
+
+digitos.forEach((input,index)=>{
+    input.addEventListener("input",()=>{
+        if(input.value.length===1 && index<digitos.length-1){
+            digitos[index+1].focus();
+        }
+
+        let codigo="";
+        digitos.forEach(d=>codigo+=d.value);
+
+        if(codigo.length===4){
+            if(codigo===codigoCorrecto){
+                desbloquear();
+            }else{
+                mensajeError.textContent="Código incorrecto ❤️‍🩹";
+                digitos.forEach(d=>d.value="")
+                digitos[0].focus();
+            }
+        }
+    });
+});
+
+function desbloquear(){
+    inicio.style.opacity="0";
+    setTimeout(()=>{
+        inicio.style.display="none";
+        contenido.style.display="block";
+        if(!animacionIniciada){
+            iniciarAnimacion();
+            animacionIniciada=true;
+        }
+    },1000);
+}
+
+function iniciarAnimacion(){
+
+    const palabras=[
+        "Hay cosas que simplemente se sienten",
+        "Nada aquí es casualidad",
+        "Todo tiene su momento",
+        "Lo simple también importa",
+        "Te quiero 💘"
+    ];
+
+    const imagenes=[
+        "imagenes/1.jpeg",
+        "imagenes/2.jpeg",
+        "imagenes/3.jpeg"
+    ];
+
+    const videos=[
+        "videos/video1.mp4",
+        "videos/video2.mp4"
+    ];
+
+    /* PALABRAS */
+    setInterval(()=>{
+        let palabra=document.createElement("div");
+        palabra.classList.add("palabra");
+        palabra.innerText=palabras[Math.floor(Math.random()*palabras.length)];
+        palabra.style.left=Math.random()*90+"vw";
+        palabra.style.animationDuration=(5+Math.random()*5)+"s";
+        contenido.appendChild(palabra);
+        setTimeout(()=>palabra.remove(),10000);
+    },1200);
+
+    /* FOTOS */
+    setInterval(()=>{
+        let foto=document.createElement("img");
+        foto.classList.add("foto");
+        foto.src=imagenes[Math.floor(Math.random()*imagenes.length)];
+        foto.style.left=Math.random()*90+"vw";
+        foto.style.animationDuration=(8+Math.random()*5)+"s";
+        contenido.appendChild(foto);
+        setTimeout(()=>foto.remove(),12000);
+    },3000);
+
+    /* VIDEOS */
+    setInterval(()=>{
+        let video=document.createElement("video");
+        video.classList.add("video");
+        video.src=videos[Math.floor(Math.random()*videos.length)];
+        video.muted=true;
+        video.loop=true;
+        video.autoplay=true;
+        video.setAttribute("playsinline","");
+        video.play().catch(()=>{});
+        video.style.left=Math.random()*90+"vw";
+        video.style.animationDuration=(10+Math.random()*5)+"s";
+        contenido.appendChild(video);
+        setTimeout(()=>video.remove(),15000);
+    },6000);
+
+    /* ❤️ CORAZONES */
+    setInterval(()=>{
+        let corazon=document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.innerHTML="❤";
+        corazon.style.left=Math.random()*100+"vw";
+        corazon.style.fontSize=(15+Math.random()*25)+"px";
+        corazon.style.animationDuration=(4+Math.random()*4)+"s";
+        contenido.appendChild(corazon);
+        setTimeout(()=>corazon.remove(),8000);
+    },500);
+
+    setTimeout(()=>{
+        iniciarTransicion();
+    },25000);
+}
+
+/* TRANSICIÓN SUAVE 2 → 3 */
+function iniciarTransicion(){
+    contenido.style.opacity="0";
+
+    setTimeout(()=>{
+        contenido.style.display="none";
+        cartaFinal.style.opacity="1";
+        cartaFinal.style.pointerEvents="auto";
+        document.querySelector(".carta").style.transform="scale(1)";
+        escribirTexto();
+    },3000);
+}
+
+function escribirTexto(){
+    const texto="Te quieroo 💘";
+    const elemento=document.getElementById("textoCarta");
+    let i=0;
+    function escribir(){
+        if(i<texto.length){
+            elemento.innerHTML+=texto.charAt(i);
+            i++;
+            setTimeout(escribir,70);
+        }
+    }
+    escribir();
+}
+
+</script>
+
+</body>
+</html>
+
